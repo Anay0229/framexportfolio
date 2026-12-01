@@ -1,3 +1,5 @@
-# Raw source masters (compressed copies live in assets/portfol)
-Dholitara/
+# Local-only source masters (compressed copies live in assets/)
 Originals/
+
+# macOS junk
+.DS_Store
