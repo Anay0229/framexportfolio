@@ -1,0 +1,605 @@
+/* ==========================================================================
+   FrameX Originals — Monthly Packages
+   Each package is a film slate: a striped clapstick that snaps shut as the
+   card arrives, a slate board with the package name, and the monthly
+   deliverables printed on a strip of film frames.
+   Markup: index.html + services.html (section.fx-pkg).
+   Behaviour: js/fx-interactions.js (clap on arrival, counters).
+   Linked on every page because Swup swaps pages without reloading <head>.
+   ========================================================================== */
+
+.fx-pkg {
+    --fx-pkg-orange: #ff9800;
+    --fx-pkg-ink: #0e0e0f;
+    --fx-pkg-line: #e8e8e6;
+    position: relative;
+    background: #fff;
+    padding: 130px 0 120px;
+    overflow: hidden;
+}
+
+/* ---------- head ---------- */
+.fx-pkg-head {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px 80px;
+    align-items: end;
+    margin-bottom: 80px;
+}
+
+.fx-pkg-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.fx-pkg-eyebrow::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #e53935;
+    box-shadow: 0 0 0 4px rgba(229, 57, 53, 0.15);
+    animation: fx-pkg-rec 1.6s ease-in-out infinite;
+}
+
+@keyframes fx-pkg-rec {
+    50% { opacity: 0.25; }
+}
+
+.fx-pkg-title {
+    font-size: clamp(44px, 6.4vw, 96px);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: var(--fx-pkg-ink);
+    margin: 0;
+}
+
+.fx-pkg-sub {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #666;
+    margin: 0;
+    max-width: 440px;
+}
+
+/* ---------- grid ---------- */
+.fx-pkg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.14fr;
+    gap: 32px;
+    align-items: stretch;
+}
+
+/* ---------- card ---------- */
+.fx-pkg-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-top: 46px; /* room for the clapstick */
+}
+
+.fx-pkg-sheet {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0 0 28px 28px;
+    background: #fff;
+    border: 1px solid var(--fx-pkg-line);
+    border-top: 0;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.18);
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.6s ease;
+}
+
+.fx-pkg-card:hover .fx-pkg-sheet {
+    transform: translateY(-6px);
+    box-shadow: 0 40px 80px -34px rgba(0, 0, 0, 0.26);
+}
+
+/* ---------- clapstick ---------- */
+.fx-pkg-clap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 46px;
+    pointer-events: none;
+}
+
+.fx-pkg-clap span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 30px;
+    border-radius: 6px 6px 0 0;
+    background: repeating-linear-gradient(-55deg, var(--fx-pkg-ink) 0 26px, #fff 26px 52px);
+    border: 2px solid var(--fx-pkg-ink);
+}
+
+/* the fixed lower stick */
+.fx-pkg-clap .fx-pkg-clap-base {
+    bottom: 0;
+    height: 18px;
+    border-radius: 0;
+    background: repeating-linear-gradient(55deg, var(--fx-pkg-ink) 0 26px, #fff 26px 52px);
+}
+
+/* the hinged top stick: open until the card arrives, then it snaps shut */
+.fx-pkg-clap .fx-pkg-clap-top {
+    bottom: 18px;
+    transform-origin: 0 100%;
+    transform: rotate(-11deg);
+}
+
+.fx-pkg-card.is-take .fx-pkg-clap-top {
+    animation: fx-pkg-clap-a 0.9s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+
+.fx-pkg-card.is-take:hover .fx-pkg-clap-top {
+    animation: fx-pkg-clap-b 0.7s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+
+@keyframes fx-pkg-clap-a {
+    0% { transform: rotate(-11deg); }
+    45% { transform: rotate(-16deg); }
+    72% { transform: rotate(0deg); }
+    82% { transform: rotate(-2.5deg); }
+    100% { transform: rotate(0deg); }
+}
+
+@keyframes fx-pkg-clap-b {
+    0% { transform: rotate(0deg); }
+    40% { transform: rotate(-14deg); }
+    70% { transform: rotate(0deg); }
+    82% { transform: rotate(-2deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* ---------- slate board ---------- */
+.fx-pkg-slate {
+    background: var(--fx-pkg-ink);
+    color: #fff;
+    padding: 26px 34px 24px;
+}
+
+.fx-pkg-slate-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.fx-pkg-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 40px;
+    background: var(--fx-pkg-orange);
+    color: #000;
+    letter-spacing: 0.14em;
+}
+
+.fx-pkg-name {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin: 18px 0 22px;
+    font-size: clamp(38px, 4.2vw, 58px);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #fff;
+}
+
+.fx-pkg-name small {
+    font-size: 0.42em;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.fx-pkg-fields {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.fx-pkg-fields div {
+    padding: 12px 0 0;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.fx-pkg-fields div + div {
+    padding-left: 16px;
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.fx-pkg-fields b {
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: #fff;
+}
+
+/* ---------- body ---------- */
+.fx-pkg-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 34px 34px 36px;
+}
+
+.fx-pkg-price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin: 0;
+    font-size: clamp(46px, 5vw, 70px);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--fx-pkg-ink);
+}
+
+.fx-pkg-price .fx-pkg-cur {
+    font-weight: 200;
+    margin-right: -6px;
+}
+
+.fx-pkg-price .fx-pkg-per {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 330;
+    font-size: 0.36em;
+    letter-spacing: 0.01em;
+    color: #888;
+}
+
+.fx-pkg-tag {
+    margin: 14px 0 30px;
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 330;
+    font-size: 21px;
+    line-height: 1.35;
+    color: #444;
+}
+
+/* ---------- the film strip of deliverables ---------- */
+.fx-pkg-reel {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 22px 10px;
+    margin: 0 0 34px;
+    border-radius: 10px;
+    background: #121212;
+}
+
+.fx-pkg-reel::before,
+.fx-pkg-reel::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    height: 6px;
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0 9px, transparent 9px 19px);
+    border-radius: 2px;
+}
+
+.fx-pkg-reel::before { top: 8px; }
+.fx-pkg-reel::after { bottom: 8px; }
+
+.fx-pkg-frame {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 116px;
+    padding: 14px 14px 12px;
+    border-radius: 5px;
+    background: #222;
+    transition: background 0.4s ease;
+}
+
+.fx-pkg-frame:hover {
+    background: #2c2c2c;
+}
+
+.fx-pkg-frame-n {
+    font-size: clamp(38px, 3.6vw, 52px);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #fff;
+}
+
+.fx-pkg-frame-l {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- included lists ---------- */
+.fx-pkg-label {
+    margin: 0 0 16px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #999;
+}
+
+.fx-pkg-list {
+    list-style: none;
+    margin: 0 0 36px;
+    padding: 0;
+}
+
+.fx-pkg-list li {
+    position: relative;
+    padding: 13px 0 13px 28px;
+    border-bottom: 1px solid var(--fx-pkg-line);
+    font-size: 15px;
+    line-height: 1.45;
+    color: #333;
+}
+
+.fx-pkg-list li:last-child {
+    border-bottom: 0;
+}
+
+/* a tiny film frame as the bullet */
+.fx-pkg-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 13px;
+    height: 10px;
+    margin-top: -5px;
+    border: 1.5px solid var(--fx-pkg-orange);
+    border-radius: 2px;
+}
+
+.fx-pkg-cta {
+    margin-top: auto;
+}
+
+.fx-pkg-cta .mil-button {
+    width: 100%;
+    justify-content: space-between;
+    padding-left: 34px;
+}
+
+.fx-pkg-card--signature .fx-pkg-cta .mil-button {
+    background-color: var(--fx-pkg-ink);
+    color: #fff;
+}
+
+.fx-pkg-card--signature .fx-pkg-cta .mil-button svg {
+    background-color: var(--fx-pkg-orange);
+}
+
+.fx-pkg-card--signature .fx-pkg-cta .mil-button svg path {
+    fill: #000;
+}
+
+/* ==========================================================================
+   Prestige — the black, exclusive cut
+   ========================================================================== */
+.fx-pkg-card--prestige .fx-pkg-clap span {
+    background: repeating-linear-gradient(-55deg, var(--fx-pkg-ink) 0 26px, var(--fx-pkg-orange) 26px 52px);
+}
+
+.fx-pkg-card--prestige .fx-pkg-clap .fx-pkg-clap-base {
+    background: repeating-linear-gradient(55deg, var(--fx-pkg-ink) 0 26px, var(--fx-pkg-orange) 26px 52px);
+}
+
+.fx-pkg-card--prestige .fx-pkg-sheet {
+    background:
+        radial-gradient(520px 340px at 100% 0%, rgba(255, 152, 0, 0.16), transparent 70%),
+        #0b0b0c;
+    border-color: #0b0b0c;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+/* sprocket holes down both edges, like the side of a film strip */
+.fx-pkg-card--prestige .fx-pkg-sheet::before,
+.fx-pkg-card--prestige .fx-pkg-sheet::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0 12px, transparent 12px 26px);
+    pointer-events: none;
+}
+
+.fx-pkg-card--prestige .fx-pkg-sheet::before { left: 9px; }
+.fx-pkg-card--prestige .fx-pkg-sheet::after { right: 9px; }
+
+.fx-pkg-card--prestige .fx-pkg-slate {
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.fx-pkg-card--prestige .fx-pkg-price { color: #fff; }
+.fx-pkg-card--prestige .fx-pkg-price .fx-pkg-per { color: rgba(255, 255, 255, 0.5); }
+.fx-pkg-card--prestige .fx-pkg-tag { color: rgba(255, 255, 255, 0.78); }
+.fx-pkg-card--prestige .fx-pkg-label { color: rgba(255, 255, 255, 0.45); }
+
+.fx-pkg-card--prestige .fx-pkg-reel {
+    background: #000;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.fx-pkg-card--prestige .fx-pkg-reel::before,
+.fx-pkg-card--prestige .fx-pkg-reel::after {
+    background: repeating-linear-gradient(90deg, rgba(255, 152, 0, 0.75) 0 9px, transparent 9px 19px);
+}
+
+.fx-pkg-card--prestige .fx-pkg-frame { background: #17130d; }
+.fx-pkg-card--prestige .fx-pkg-frame:hover { background: #221a0f; }
+.fx-pkg-card--prestige .fx-pkg-frame-n { color: var(--fx-pkg-orange); }
+
+/* the three pillars that make Prestige exclusive */
+.fx-pkg-pillars {
+    list-style: none;
+    margin: 0 0 30px;
+    padding: 0;
+    counter-reset: fx-pillar;
+}
+
+.fx-pkg-pillar {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 0 14px;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    counter-increment: fx-pillar;
+}
+
+.fx-pkg-pillar::before {
+    content: "0" counter(fx-pillar);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--fx-pkg-orange);
+    padding-top: 6px;
+}
+
+.fx-pkg-pillar h4 {
+    margin: 0 0 6px;
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 330;
+    font-size: 26px;
+    line-height: 1.15;
+    color: #fff;
+}
+
+.fx-pkg-pillar p {
+    margin: 0 0 14px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.fx-pkg-chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+.fx-pkg-chips li {
+    padding: 8px 14px;
+    border-radius: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 13px;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.88);
+    transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.fx-pkg-chips li:hover {
+    border-color: var(--fx-pkg-orange);
+    color: #fff;
+}
+
+.fx-pkg-card--prestige .fx-pkg-list li {
+    color: rgba(255, 255, 255, 0.86);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- foot ---------- */
+.fx-pkg-foot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin-top: 60px;
+    font-size: 15px;
+    color: #777;
+    text-align: center;
+}
+
+.fx-pkg-foot a {
+    color: var(--fx-pkg-ink);
+    font-weight: 500;
+    border-bottom: 1px solid var(--fx-pkg-orange);
+    padding-bottom: 2px;
+    transition: color 0.3s ease;
+}
+
+.fx-pkg-foot a:hover {
+    color: var(--fx-pkg-orange);
+}
+
+/* ---------- responsive ---------- */
+@media screen and (max-width: 1200px) {
+    .fx-pkg-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+}
+
+@media screen and (max-width: 992px) {
+    .fx-pkg { padding: 90px 0 90px; }
+    .fx-pkg-head { grid-template-columns: 1fr; gap: 24px; margin-bottom: 56px; }
+    .fx-pkg-grid { grid-template-columns: 1fr; gap: 40px; max-width: 640px; margin: 0 auto; }
+}
+
+@media screen and (max-width: 576px) {
+    .fx-pkg-slate { padding: 22px 22px 20px; }
+    .fx-pkg-body { padding: 28px 22px 26px; }
+    .fx-pkg-reel { gap: 6px; padding: 20px 8px; }
+    .fx-pkg-frame { min-height: 96px; padding: 10px 10px 9px; }
+    .fx-pkg-frame-l { font-size: 9.5px; letter-spacing: 0.08em; }
+    .fx-pkg-fields b { font-size: 12.5px; }
+    .fx-pkg-fields div + div { padding-left: 10px; }
+    .fx-pkg-pillar { grid-template-columns: 30px 1fr; }
+    .fx-pkg-pillar h4 { font-size: 22px; }
+    .fx-pkg-card--prestige .fx-pkg-sheet::before,
+    .fx-pkg-card--prestige .fx-pkg-sheet::after { display: none; }
+    .fx-pkg-cta .mil-button { padding-left: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fx-pkg-eyebrow::before { animation: none; }
+    .fx-pkg-clap .fx-pkg-clap-top,
+    .fx-pkg-card.is-take .fx-pkg-clap-top,
+    .fx-pkg-card.is-take:hover .fx-pkg-clap-top {
+        animation: none;
+        transform: none;
+    }
+    .fx-pkg-sheet { transition: none; }
+}

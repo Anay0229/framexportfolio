@@ -17,6 +17,19 @@
     <link rel="stylesheet" href="css/plugins/fancybox.min.css">
     <!-- FrameX Originals scss -->
     <link rel="stylesheet" href="css/style.css">
+    <!-- monthly packages -->
+    <link rel="stylesheet" href="css/fx-packages.css">
+    <!-- home page starting animation -->
+    <link rel="stylesheet" href="css/fx-home-intro.css">
+    <script>
+        (function () {
+            try {
+                if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    document.documentElement.classList.add('fx-sheet-intro');
+                }
+            } catch (e) {}
+        })();
+    </script>
     <!-- page name -->
     <title>FrameX Originals — Video Production Studio</title>
 
@@ -59,6 +72,12 @@
 
 <body>
 
+    <!-- starting animation: white flash + lens blur (outside the wrapper, which becomes the tilted sheet) -->
+    <div class="fx-intro-veil" aria-hidden="true"><span class="fx-intro-veil__bar"><i></i></span></div>
+    <div class="fx-intro-blur" aria-hidden="true"></div>
+    <!-- starting animation: curved film strips of edited videos beside the tilted page (built by js/fx-home-intro.js) -->
+    <div class="fx-intro-stage" aria-hidden="true"><div class="fx-intro-film"></div></div>
+
     <!-- wrapper -->
     <div class="mil-wrapper" id="top">
 
@@ -80,24 +99,6 @@
             <div class="mil-choose-text">View</div>
         </div>
         <!-- cursor end -->
-
-        <!-- preloader -->
-        <div class="mil-preloader">
-            <div class="mil-preloader-animation">
-                <div class="mil-pos-abs mil-animation-1">
-                    <p class="mil-h3 mil-muted mil-thin">Capture</p>
-                    <p class="mil-h3 mil-muted">Create</p>
-                    <p class="mil-h3 mil-muted mil-thin">Craft</p>
-                </div>
-                <div class="mil-pos-abs mil-animation-2">
-                    <div class="mil-reveal-frame">
-                        <p class="mil-reveal-box"></p>
-                        <p class="mil-h3 mil-muted mil-thin">FrameX Originals</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- preloader end -->
 
         <!-- scrollbar progress -->
         <div class="mil-progress-track">
@@ -1172,6 +1173,138 @@
                 </section>
                 <!-- services end -->
 
+                <!-- monthly packages (styles: css/fx-packages.css) -->
+                <section class="fx-pkg" id="packages">
+                    <div class="container">
+
+                        <div class="fx-pkg-head">
+                            <div>
+                                <span class="fx-pkg-eyebrow mil-up">Monthly Packages</span>
+                                <h2 class="fx-pkg-title mil-up">Pick your <span class="mil-thin">cut.</span></h2>
+                            </div>
+                            <p class="fx-pkg-sub mil-up">Two monthly retainers for brands that want to show up consistently — planned, shot, edited and managed by the FrameX crew.</p>
+                        </div>
+
+                        <div class="fx-pkg-grid">
+
+                            <!-- 01 · Signature -->
+                            <article class="fx-pkg-card fx-pkg-card--signature mil-up">
+                                <div class="fx-pkg-clap" aria-hidden="true"><span class="fx-pkg-clap-top"></span><span class="fx-pkg-clap-base"></span></div>
+                                <div class="fx-pkg-sheet">
+                                    <div class="fx-pkg-slate">
+                                        <div class="fx-pkg-slate-top"><span>Prod. FrameX Originals</span><span>Monthly</span></div>
+                                        <h3 class="fx-pkg-name">Signature <small>No. 01</small></h3>
+                                        <div class="fx-pkg-fields">
+                                            <div>Roll<b>01</b></div>
+                                            <div>Scene<b>Brand presence</b></div>
+                                            <div>Take<b>Every month</b></div>
+                                        </div>
+                                    </div>
+                                    <div class="fx-pkg-body">
+                                        <p class="fx-pkg-price"><span><span class="fx-pkg-cur">₹</span>35,000</span><span class="fx-pkg-per">/ month</span></p>
+                                        <p class="fx-pkg-tag">Elevate your brand presence.</p>
+
+                                        <div class="fx-pkg-reel">
+                                            <div class="fx-pkg-frame"><span class="fx-pkg-frame-n fx-count" data-count="10">10</span><span class="fx-pkg-frame-l">Premium<br>videos</span></div>
+                                            <div class="fx-pkg-frame"><span class="fx-pkg-frame-n fx-count" data-count="12">12</span><span class="fx-pkg-frame-l">Social media<br>posts</span></div>
+                                            <div class="fx-pkg-frame"><span class="fx-pkg-frame-n fx-count" data-count="12">12</span><span class="fx-pkg-frame-l">Stories</span></div>
+                                        </div>
+
+                                        <h4 class="fx-pkg-label">Every month, included</h4>
+                                        <ul class="fx-pkg-list">
+                                            <li>Professional Photo &amp; Video Production</li>
+                                            <li>High-End Video Editing</li>
+                                            <li>Creative Direction</li>
+                                            <li>Social Media Account Management</li>
+                                            <li>Content Planning &amp; Scheduling</li>
+                                            <li>Captions &amp; Hashtag Strategy</li>
+                                        </ul>
+
+                                        <div class="fx-pkg-cta">
+                                            <a href="contact.html?package=signature" class="mil-button mil-arrow-place"><span>Choose Signature</span></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- 02 · Prestige -->
+                            <article class="fx-pkg-card fx-pkg-card--prestige mil-up">
+                                <div class="fx-pkg-clap" aria-hidden="true"><span class="fx-pkg-clap-top"></span><span class="fx-pkg-clap-base"></span></div>
+                                <div class="fx-pkg-sheet">
+                                    <div class="fx-pkg-slate">
+                                        <div class="fx-pkg-slate-top"><span>Prod. FrameX Originals</span><span class="fx-pkg-badge">★ Most exclusive</span></div>
+                                        <h3 class="fx-pkg-name">Prestige <small>No. 02</small></h3>
+                                        <div class="fx-pkg-fields">
+                                            <div>Roll<b>02</b></div>
+                                            <div>Scene<b>Brand identity</b></div>
+                                            <div>Take<b>Priority</b></div>
+                                        </div>
+                                    </div>
+                                    <div class="fx-pkg-body">
+                                        <p class="fx-pkg-price"><span><span class="fx-pkg-cur">₹</span>55,000</span><span class="fx-pkg-per">/ month</span></p>
+                                        <p class="fx-pkg-tag">Create a powerful brand identity.</p>
+
+                                        <div class="fx-pkg-reel">
+                                            <div class="fx-pkg-frame"><span class="fx-pkg-frame-n fx-count" data-count="16">16</span><span class="fx-pkg-frame-l">Premium<br>videos</span></div>
+                                            <div class="fx-pkg-frame"><span class="fx-pkg-frame-n fx-count" data-count="16">16</span><span class="fx-pkg-frame-l">Social media<br>posts</span></div>
+                                            <div class="fx-pkg-frame"><span class="fx-pkg-frame-n fx-count" data-count="16">16</span><span class="fx-pkg-frame-l">Stories</span></div>
+                                        </div>
+
+                                        <ol class="fx-pkg-pillars">
+                                            <li class="fx-pkg-pillar">
+                                                <div>
+                                                    <h4>Production</h4>
+                                                    <p>Cinema-grade shoots built around your brand and finished like films, not filler.</p>
+                                                    <ul class="fx-pkg-chips">
+                                                        <li>Premium Photo &amp; Video Production</li>
+                                                        <li>Cinematic Brand Films</li>
+                                                        <li>Advanced Editing &amp; Motion Graphics</li>
+                                                    </ul>
+                                                </div>
+                                            </li>
+                                            <li class="fx-pkg-pillar">
+                                                <div>
+                                                    <h4>Creative Direction</h4>
+                                                    <p>Every concept, script and frame directed for your brand, from the first shot to the final grade.</p>
+                                                    <ul class="fx-pkg-chips">
+                                                        <li>Premium Creative Direction</li>
+                                                    </ul>
+                                                </div>
+                                            </li>
+                                            <li class="fx-pkg-pillar">
+                                                <div>
+                                                    <h4>Brand Strategy</h4>
+                                                    <p>A clear content strategy and calendar each month, sharpened by what the numbers say.</p>
+                                                    <ul class="fx-pkg-chips">
+                                                        <li>Brand Content Strategy</li>
+                                                        <li>Monthly Content Calendar</li>
+                                                        <li>Performance Analytics &amp; Reporting</li>
+                                                    </ul>
+                                                </div>
+                                            </li>
+                                        </ol>
+
+                                        <h4 class="fx-pkg-label">Plus</h4>
+                                        <ul class="fx-pkg-list">
+                                            <li>Complete Social Media Management</li>
+                                            <li>Priority Production &amp; Delivery</li>
+                                        </ul>
+
+                                        <div class="fx-pkg-cta">
+                                            <a href="contact.html?package=prestige" class="mil-button mil-arrow-place"><span>Book Prestige</span></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                        </div>
+
+                        <p class="fx-pkg-foot mil-up">Need a one-off commercial, brand film or event coverage? <a href="contact.html">Get a custom quote</a></p>
+
+                    </div>
+                </section>
+                <!-- monthly packages end -->
+
                 <!-- brands grid -->
                 <section class="mil-brands-section mil-p-120-120">
                     <div class="container">
@@ -1944,6 +2077,8 @@
         });
     </script>
     <!-- FrameX Originals js -->
+    <script src="js/portfolio-data.js"></script>
+    <script src="js/fx-home-intro.js"></script>
     <script src="js/fx-lazy-video.js"></script>
     <script src="js/main.js"></script>
     <script src="js/fx-interactions.js"></script>

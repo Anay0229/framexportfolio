@@ -42,6 +42,15 @@
             });
         };
 
+        // home page starting animation: lines rise as the camera pulls back from the page
+        if (document.documentElement.classList.contains('fx-sheet-intro')) {
+            var fired = false;
+            var go = function () { if (!fired) { fired = true; start(); } };
+            document.addEventListener('fx:intro-reveal', go);
+            document.addEventListener('fx:intro-done', go);
+            return;
+        }
+
         var pre = document.querySelector('.mil-preloader');
         if (!pre || pre.classList.contains('mil-hidden') ||
             getComputedStyle(pre).display === 'none') {
@@ -156,6 +165,8 @@
                 el.textContent = target;
                 return;
             }
+            // the HTML carries the real number (no-JS, search engines); count up from 0
+            el.textContent = '0';
             var proxy = { val: 0 };
             gsap.to(proxy, {
                 val: target,
@@ -236,12 +247,46 @@
         });
     }
 
+    /* ----------------------------------------------------------
+       Monthly packages: the slate's clapstick snaps shut once
+       the card is on screen (css/fx-packages.css)
+    ---------------------------------------------------------- */
+    function initPackages() {
+        var cards = document.querySelectorAll('.fx-pkg-card:not([data-fx-bound])');
+        if (!cards.length) return;
+        if (!('IntersectionObserver' in window)) {
+            cards.forEach(function (c) { c.setAttribute('data-fx-bound', '1'); c.classList.add('is-take'); });
+            return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                e.target.classList.add('is-take');
+                io.unobserve(e.target);
+            });
+        }, { threshold: 0.35 });
+        cards.forEach(function (c) { c.setAttribute('data-fx-bound', '1'); io.observe(c); });
+    }
+
+    /* Contact page: a package button links to contact.html?package=…
+       — pre-select it in the "What can we help with?" field */
+    function prefillPackage() {
+        var select = document.getElementById('fx-type');
+        if (!select) return;
+        var m = /[?&]package=([a-z]+)/i.exec(window.location.search);
+        if (!m) return;
+        var opt = select.querySelector('option[value="' + m[1].toLowerCase() + '"]');
+        if (opt) select.value = opt.value;
+    }
+
     function scan(fromSwup) {
         cleanupTriggers();
         bannerReveal(fromSwup ? 0.5 : 0);
         initCounters();
         initStagger();
         initTestimonials();
+        initPackages();
+        prefillPackage();
     }
 
     if (document.readyState === 'loading') {

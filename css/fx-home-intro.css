@@ -1,0 +1,214 @@
+/* ==========================================================================
+   FrameX Originals — home page starting animation
+   White close-up → pull back to the page lying tilted in 3D on a grey
+   backdrop → it swings flat and lands on the hero.
+   Driven by js/fx-home-intro.js. Everything here only applies while
+   <html> carries .fx-sheet-intro (added by the inline script in <head>).
+   ========================================================================== */
+
+.fx-intro-veil,
+.fx-intro-blur {
+    display: none;
+}
+
+html.fx-sheet-intro {
+    overflow: hidden;
+}
+
+/* the oversized tilted sheet must not count as page overflow, or phones
+   widen the layout viewport (zoom out) to fit it */
+html.fx-sheet-intro body {
+    overflow: hidden;
+}
+
+html.fx-sheet-intro,
+html.fx-sheet-intro body {
+    background-color: #EDEDED;
+}
+
+/* the white flash: covers the screen from the very first paint */
+html.fx-sheet-intro .fx-intro-veil {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    background-color: #fff;
+    pointer-events: none;
+}
+
+.fx-intro-veil__bar {
+    position: absolute;
+    left: 50%;
+    bottom: 48px;
+    width: 120px;
+    height: 1px;
+    margin-left: -60px;
+    overflow: hidden;
+    background-color: rgba(0, 0, 0, 0.12);
+}
+
+.fx-intro-veil__bar i {
+    display: block;
+    height: 100%;
+    background-color: rgb(255, 152, 0);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+}
+
+/* the lens: a defocus that clears as the camera pulls back */
+html.fx-sheet-intro .fx-intro-blur {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    pointer-events: none;
+    background-color: rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+@media screen and (max-width: 767px) {
+    html.fx-sheet-intro .fx-intro-blur {
+        display: none;
+    }
+}
+
+/* the film: curved strips of edited videos flanking the tilted page.
+   A plane the size of the page that takes the exact same pose as the sheet;
+   the walls hang just outside its left and right edges, so when the page
+   lands full-screen they are carried off-screen. */
+.fx-intro-stage {
+    display: none;
+}
+
+/* clips the film to the screen, so walls hanging past the edges can never
+   widen the page (phones would zoom out to fit them) */
+html.fx-sheet-intro .fx-intro-stage {
+    display: block;
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.fx-intro-film {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 200vh;
+    pointer-events: none;
+    transform-origin: 50% 0;
+    transform-style: preserve-3d;
+}
+
+.fx-film-wall {
+    position: absolute;
+    top: 0;
+    width: var(--fx-film-col, 12vw);
+    height: 112vh;
+    transform-style: preserve-3d;
+}
+
+.fx-film-wall--l { right: 100%; margin-right: 1.2vw; }
+.fx-film-wall--r { left: 100%; margin-left: 1.2vw; }
+
+/* each further strip hinges outward and curves up toward the camera */
+.fx-film-hinge {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.fx-film-wall--l .fx-film-hinge {
+    right: 100%;
+    transform-origin: 100% 50%;
+    transform: rotateY(var(--fx-film-step, 22deg));
+}
+
+.fx-film-wall--r .fx-film-hinge {
+    left: 100%;
+    transform-origin: 0 50%;
+    transform: rotateY(calc(var(--fx-film-step, 22deg) * -1));
+}
+
+.fx-film-col {
+    position: absolute;
+    inset: 0 0.5vw;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 6%, #000 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 6%, #000 60%, transparent 100%);
+}
+
+.fx-film-track {
+    will-change: transform;
+}
+
+.fx-film-tile {
+    position: relative;
+    margin-bottom: 1vw;
+    overflow: hidden;
+    border-radius: 0.7vw;
+    background-color: #111;
+    box-shadow: 0 0.6vw 1.6vw rgba(0, 0, 0, 0.18);
+}
+
+.fx-film-tile img,
+.fx-film-tile video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media screen and (max-width: 767px) {
+    .fx-film-tile { border-radius: 1.6vw; margin-bottom: 2vw; }
+}
+
+/* the sheet: the real page, cropped to the hero and a glimpse of what follows */
+html.fx-sheet-intro .mil-wrapper {
+    height: 200vh;
+    background-color: #fff;
+    transform-origin: 50% 0;
+    will-change: transform;
+}
+
+/* a transformed wrapper becomes the containing block of its fixed children:
+   pin them to the top of the sheet so they look exactly as they do at scroll 0
+   and tilt with the page */
+html.fx-sheet-intro #liquid-ether {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    height: 100vh !important;
+}
+
+html.fx-sheet-intro .mil-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+@media screen and (min-width: 1201px) {
+    html.fx-sheet-intro .mil-frame {
+        height: 100vh;
+    }
+}
+
+/* show the content below the hero on the tilted sheet (their scroll reveals
+   take over again once the page has landed) */
+html.fx-sheet-intro .mil-up {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* screen-level chrome stays out of the shot until the page lands */
+html.fx-sheet-intro .mil-ball,
+html.fx-sheet-intro .mil-progress-track,
+html.fx-sheet-intro .fx-grain {
+    visibility: hidden;
+}

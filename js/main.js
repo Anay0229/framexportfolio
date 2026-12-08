@@ -48,6 +48,9 @@ $(function () {
     
     ***************************/
 
+    // the home page runs its own starting animation instead (js/fx-home-intro.js)
+    if (!document.documentElement.classList.contains('fx-sheet-intro')) {
+
     var timeline = gsap.timeline();
 
     timeline.to(".mil-preloader-animation", {
@@ -114,6 +117,8 @@ $(function () {
             $('.mil-preloader').addClass("mil-hidden");
         },
     }, "-=1");
+
+    }
     /***************************
 
     anchor scroll

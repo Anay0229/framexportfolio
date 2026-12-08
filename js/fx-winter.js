@@ -61,6 +61,13 @@
 
     /* the homepage intro (preloader) covers the screen: hold the cap and ❄ button until it's done */
     function watchIntro() {
+        if (root.classList.contains('fx-sheet-intro') && !window.FX_INTRO_DONE) {
+            root.classList.add('fx-intro');
+            var off = function () { root.classList.remove('fx-intro'); };
+            document.addEventListener('fx:intro-done', off);
+            setTimeout(off, 12000);
+            return;
+        }
         var pre = document.querySelector('.mil-preloader');
         if (!pre || pre.classList.contains('mil-hidden')) return;
         root.classList.add('fx-intro');
