@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrameX Originals — Story-first films, Indore</title>
+    <meta name="description" content="FrameX Originals is a production house in Indore, India making commercials, cinematography, motion graphics and event films for brands.">
+    <!-- homepage redesign demo: keep out of search until it replaces index.html -->
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#8E8D88">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon/favicon-16x16.png">
+    <link rel="shortcut icon" href="assets/brand/favicon/favicon.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112.5,400..500&display=swap">
+    <link rel="stylesheet" href="css/fx-home-v2.css">
+    <script>
+        /* hold the hero for its intro until the fonts are in (js/fx-home-v2.js removes this);
+           the timeout is a fail-safe so the page never stays hidden */
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            var root = document.documentElement;
+            root.classList.add('gc-wait', 'gc-anim');
+            setTimeout(function () { root.classList.remove('gc-wait'); }, 3000);
+            setTimeout(function () { root.classList.remove('gc-anim'); }, 6000);
+        }
+    </script>
+
+    <link rel="preload" as="image" href="assets/videos/showcase/satvik-brand-film_poster.webp">
+</head>
+
+<body class="gc">
+
+    <a class="gc-skip" href="#work">Skip to work</a>
+
+    <!-- ============ NAV ============ -->
+    <header class="gc-nav">
+        <a class="gc-nav__brand" href="home-v2.html" aria-label="FrameX Originals home">
+            <img src="assets/brand/logo3.png" alt="" width="26" height="26">
+            <span>FrameX Originals</span>
+        </a>
+        <nav class="gc-nav__links" aria-label="Primary">
+            <a href="#work">Work</a>
+            <a href="#services">Services</a>
+            <a href="#packages">Packages</a>
+            <a href="portfolio-1.html">Portfolio</a>
+        </nav>
+        <a class="gc-btn gc-btn--ink gc-nav__cta" href="contact.html">Start a project</a>
+    </header>
+
+    <main>
+
+        <!-- ============ REEL (hero) ============ -->
+        <section class="gc-hero" id="reel" data-clip="Reel" aria-labelledby="hero-title">
+            <div class="gc-hero__pin">
+                <div class="gc-hero__head">
+                    <p class="gc-meta gc-hero__meta">
+                        <span>Production house — Indore, India</span>
+                        <span>Commercials · Cinematography · Motion · Events</span>
+                    </p>
+                    <h1 class="gc-display gc-hero__title" id="hero-title">
+                        <span class="gc-line"><span>Story-first films</span></span>
+                        <span class="gc-line"><span>for brands that</span></span>
+                        <span class="gc-line"><span>mean business.</span></span>
+                    </h1>
+                    <p class="gc-hero__lead">We plan, shoot, edit and grade every frame in-house — from the first brief to the final cut.</p>
+                </div>
+
+                <!-- the viewfinder: cycles through the showcase films, scales to full bleed on scroll -->
+                <figure class="gc-vf" aria-label="Showreel">
+                    <div class="gc-vf__media">
+                        <video class="gc-vf__video" muted playsinline preload="metadata"
+                            poster="assets/videos/showcase/satvik-brand-film_poster.webp"></video>
+                        <!-- shutter blades for the opening (moved with transforms, removed after) -->
+                        <i class="gc-vf__blade gc-vf__blade--t" aria-hidden="true"></i>
+                        <i class="gc-vf__blade gc-vf__blade--b" aria-hidden="true"></i>
+                    </div>
+                    <div class="gc-vf__ui" aria-hidden="true">
+                        <i class="gc-vf__corner gc-vf__corner--tl"></i><i class="gc-vf__corner gc-vf__corner--tr"></i>
+                        <i class="gc-vf__corner gc-vf__corner--bl"></i><i class="gc-vf__corner gc-vf__corner--br"></i>
+                        <i class="gc-vf__cross"></i>
+                        <span class="gc-vf__rec"><i></i>Rec</span>
+                        <span class="gc-vf__tc">00:00:00:00</span>
+                    </div>
+                    <figcaption class="gc-vf__cap">
+                        <span class="gc-vf__now"><span class="gc-meta">Now showing</span> <b class="gc-vf__title">Satvik — Brand film</b></span>
+                        <button class="gc-vf__sound" type="button">Watch with sound</button>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ============ WORK ============ -->
+        <section class="gc-work" id="work" data-clip="Work" aria-labelledby="work-title">
+            <div class="gc-wrap">
+                <div class="gc-sechead">
+                    <h2 class="gc-display gc-h2" id="work-title">Selected work</h2>
+                    <div class="gc-filters" role="group" aria-label="Filter work by type">
+                        <button type="button" class="gc-chip is-on" data-filter="all" aria-pressed="true">All</button>
+                        <button type="button" class="gc-chip" data-filter="commercial" aria-pressed="false">Commercial</button>
+                        <button type="button" class="gc-chip" data-filter="cinema" aria-pressed="false">Cinematography</button>
+                        <button type="button" class="gc-chip" data-filter="motion" aria-pressed="false">Motion</button>
+                        <button type="button" class="gc-chip" data-filter="event" aria-pressed="false">Events</button>
+                        <button type="button" class="gc-chip" data-filter="talking" aria-pressed="false">Talking heads</button>
+                    </div>
+                </div>
+                <ul class="gc-sheet" aria-live="polite"></ul>
+                <p class="gc-more"><a class="gc-link" href="portfolio-1.html">See all 37 films in the portfolio</a></p>
+            </div>
+        </section>
+
+        <!-- ============ SERVICES ============ -->
+        <section class="gc-svc" id="services" data-clip="Services" aria-labelledby="svc-title">
+            <div class="gc-wrap">
+                <div class="gc-sechead">
+                    <h2 class="gc-display gc-h2" id="svc-title">What we make</h2>
+                    <p class="gc-sechead__note">One crew on set, in the edit suite and on the grade. Hover a line to see the work.</p>
+                </div>
+                <ul class="gc-svc__list">
+                    <li class="gc-svc__row" data-preview="assets/videos/previews/commercial-06-satvik.mp4">
+                        <a href="services.html">
+                            <span class="gc-display gc-svc__name">Commercial &amp; ad films</span>
+                            <span class="gc-svc__desc">Brand films and ad campaigns built to turn attention into action — on screen and in market.</span>
+                            <span class="gc-meta gc-svc__for">For launches, campaigns, product drops</span>
+                        </a>
+                    </li>
+                    <li class="gc-svc__row" data-preview="assets/videos/previews/cinematography-03-pottery-art.mp4">
+                        <a href="services.html">
+                            <span class="gc-display gc-svc__name">Cinematography</span>
+                            <span class="gc-svc__desc">Story-driven, cinema-grade shooting that captures people and places with depth and intention.</span>
+                            <span class="gc-meta gc-svc__for">For founders, makers, cafés, studios</span>
+                        </a>
+                    </li>
+                    <li class="gc-svc__row" data-preview="assets/videos/previews/motion-02-motion-graphics.mp4">
+                        <a href="services.html">
+                            <span class="gc-display gc-svc__name">Motion graphics</span>
+                            <span class="gc-svc__desc">2D and 3D motion design, animated brand content and effects that go beyond the lens.</span>
+                            <span class="gc-meta gc-svc__for">For explainers, reels, brand systems</span>
+                        </a>
+                    </li>
+                    <li class="gc-svc__row" data-preview="assets/videos/previews/dholi-taara-highlights.mp4">
+                        <a href="services.html">
+                            <span class="gc-display gc-svc__name">Event coverage</span>
+                            <span class="gc-svc__desc">Launches, activations and festivals — filmed the way they deserve to be remembered.</span>
+                            <span class="gc-meta gc-svc__for">For corporate events, festivals, weddings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="gc-svc__peek" aria-hidden="true"><video muted loop playsinline preload="none"></video></div>
+        </section>
+
+        <!-- ============ PACKAGES ============ -->
+        <section class="gc-pkg" id="packages" data-clip="Packages" aria-labelledby="pkg-title">
+            <div class="gc-wrap">
+                <div class="gc-sechead">
+                    <h2 class="gc-display gc-h2" id="pkg-title">Show up every month</h2>
+                    <p class="gc-sechead__note">Two monthly retainers for brands that want consistent content — planned, shot, edited and posted by our crew.</p>
+                </div>
+
+                <div class="gc-pkg__grid">
+                    <article class="gc-card gc-card--white" aria-labelledby="pkg-sig">
+                        <header class="gc-card__top">
+                            <span class="gc-meta">Monthly · Brand presence</span>
+                        </header>
+                        <h3 class="gc-display gc-card__name" id="pkg-sig">Signature</h3>
+                        <p class="gc-card__price"><b>₹35,000</b> <span>/ month</span></p>
+                        <dl class="gc-card__counts">
+                            <div><dt>Premium videos</dt><dd>10</dd></div>
+                            <div><dt>Social posts</dt><dd>12</dd></div>
+                            <div><dt>Stories</dt><dd>12</dd></div>
+                        </dl>
+                        <ul class="gc-card__list">
+                            <li>Photo &amp; video production</li>
+                            <li>High-end video editing</li>
+                            <li>Creative direction</li>
+                            <li>Social media account management</li>
+                            <li>Content planning &amp; scheduling</li>
+                            <li>Captions &amp; hashtag strategy</li>
+                        </ul>
+                        <a class="gc-btn gc-btn--ink gc-card__cta" href="contact.html?package=signature">Choose Signature</a>
+                    </article>
+
+                    <article class="gc-card gc-card--black" aria-labelledby="pkg-pre">
+                        <header class="gc-card__top">
+                            <span class="gc-meta">Monthly · Brand identity</span>
+                            <span class="gc-tag">Priority production</span>
+                        </header>
+                        <h3 class="gc-display gc-card__name" id="pkg-pre">Prestige</h3>
+                        <p class="gc-card__price"><b>₹55,000</b> <span>/ month</span></p>
+                        <dl class="gc-card__counts">
+                            <div><dt>Premium videos</dt><dd>16</dd></div>
+                            <div><dt>Social posts</dt><dd>16</dd></div>
+                            <div><dt>Stories</dt><dd>16</dd></div>
+                        </dl>
+                        <ul class="gc-card__list">
+                            <li>Everything in Signature, plus</li>
+                            <li>Cinematic brand films</li>
+                            <li>Advanced editing &amp; motion graphics</li>
+                            <li>Brand strategy &amp; monthly content calendar</li>
+                            <li>Performance analytics &amp; reporting</li>
+                            <li>Priority production &amp; delivery</li>
+                        </ul>
+                        <a class="gc-btn gc-btn--white gc-card__cta" href="contact.html?package=prestige">Book Prestige</a>
+                    </article>
+                </div>
+
+                <p class="gc-more">Need a one-off commercial, brand film or event? <a class="gc-link" href="contact.html">Get a custom quote</a></p>
+            </div>
+        </section>
+
+        <!-- ============ CLIENTS ============ -->
+        <section class="gc-clients" id="clients" data-clip="Clients" aria-labelledby="clients-title">
+            <div class="gc-wrap">
+                <div class="gc-sechead">
+                    <h2 class="gc-display gc-h2" id="clients-title">Brands we've filmed for</h2>
+                </div>
+                <ul class="gc-logos">
+                    <li><img src="assets/images/brands/Satvik Logo.webp" alt="Satvik" loading="lazy"></li>
+                    <li><img src="assets/images/brands/alice-fin.webp" alt="Alice Finance" loading="lazy"></li>
+                    <li><img src="assets/images/brands/1111 Logo.webp" alt="11:11 Café" loading="lazy"></li>
+                    <li><img src="assets/images/brands/Deuce Logo.webp" alt="Deuce" loading="lazy"></li>
+                    <li><img src="assets/images/brands/dholi-taara.webp" alt="Dholi Taara" loading="lazy"></li>
+                    <li><img src="assets/images/brands/TFX Logo.webp" alt="TFX" loading="lazy"></li>
+                    <li><img src="assets/images/brands/Fitness FolksLogo.webp" alt="Fitness Folks" loading="lazy"></li>
+                    <li><img src="assets/images/brands/Brawler bros logo.webp" alt="Brawler Brothers" loading="lazy"></li>
+                    <li><img src="assets/images/brands/Amantra logo.png" alt="Amantra" loading="lazy"></li>
+                    <li><img src="assets/images/brands/truroots.webp" alt="Tru Roots by Vrinda" loading="lazy"></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============ CONTACT ============ -->
+        <section class="gc-end" id="contact" data-clip="Contact" aria-labelledby="end-title">
+            <div class="gc-wrap">
+                <h2 class="gc-display gc-end__title" id="end-title">
+                    <span class="gc-end__muted">If you want filler content, we're not for you.</span>
+                    If you want films that earn attention, let's talk.
+                </h2>
+                <div class="gc-end__row">
+                    <a class="gc-btn gc-btn--white gc-btn--lg" href="contact.html">Start a project</a>
+                    <ul class="gc-end__contact">
+                        <li><span class="gc-meta">Email</span><a href="mailto:framexoriginals@gmail.com">framexoriginals@gmail.com</a></li>
+                        <li><span class="gc-meta">Studio</span><a href="tel:+917415900282">+91 74159 00282</a></li>
+                        <li><span class="gc-meta">Based in</span><span>Indore, Madhya Pradesh</span></li>
+                    </ul>
+                </div>
+            </div>
+            <footer class="gc-foot">
+                <span>© 2026 FrameX Originals</span>
+                <span class="gc-foot__links">
+                    <a href="https://www.instagram.com/framexoriginals" target="_blank" rel="noopener">Instagram</a>
+                    <a href="portfolio-1.html">Portfolio</a>
+                    <a href="services.html">Services</a>
+                    <a href="contact.html">Contact</a>
+                </span>
+                <span>Capture. Create. Craft.</span>
+            </footer>
+        </section>
+    </main>
+
+    <!-- ============ EDIT TIMELINE (scroll position as a cut) ============ -->
+    <nav class="gc-tl" aria-label="Page timeline">
+        <span class="gc-tl__tc" aria-hidden="true">00:00:00:00</span>
+        <ol class="gc-tl__track"></ol>
+        <span class="gc-tl__now" aria-live="off">Reel</span>
+    </nav>
+
+    <!-- ============ LIGHTBOX ============ -->
+    <dialog class="gc-lb" aria-label="Video player">
+        <div class="gc-lb__bar">
+            <span class="gc-lb__title"></span>
+            <button class="gc-lb__close" type="button">Close</button>
+        </div>
+        <video class="gc-lb__video" controls playsinline></video>
+    </dialog>
+
+    <script src="js/plugins/gsap-3.12.5/gsap.min.js"></script>
+    <script src="js/plugins/gsap-3.12.5/ScrollTrigger.min.js"></script>
+    <script src="js/plugins/lenis.min.js"></script>
+    <script src="js/portfolio-data.js"></script>
+    <script src="js/fx-home-v2.js"></script>
+</body>
+
+</html>
