@@ -89,13 +89,32 @@
     // Allow other scripts (e.g. filter rebuilds) to request a re-scan
     window.fxLazyVideoScan = scan;
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', scan);
-    } else {
+    // While the home page starting animation plays, the whole page is shrunk and
+    // tilted on screen, so every video in its first 200vh looks "in view": the
+    // full-length films would all download and start playing mid-animation.
+    // Hold the first scans until the page has landed and measures for real.
+    function scanWhenSettled() {
+        var root = document.documentElement;
+        if (root.classList.contains('fx-sheet-intro') && !window.FX_INTRO_DONE) {
+            if (!scanWhenSettled.waiting) {
+                scanWhenSettled.waiting = true;
+                document.addEventListener('fx:intro-done', function () {
+                    scanWhenSettled.waiting = false;
+                    scan();
+                });
+            }
+            return;
+        }
         scan();
     }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', scanWhenSettled);
+    } else {
+        scanWhenSettled();
+    }
     // Catch Swiper loop clones created after init
-    window.addEventListener('load', scan);
+    window.addEventListener('load', scanWhenSettled);
     // Re-scan after SWUP page transitions
     document.addEventListener('swup:contentReplaced', scan);
 })();

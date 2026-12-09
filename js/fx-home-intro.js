@@ -25,6 +25,7 @@
     var veil = document.querySelector('.fx-intro-veil');
     var lens = document.querySelector('.fx-intro-blur');
     var film = document.querySelector('.fx-intro-film');
+    var shadow = document.querySelector('.fx-intro-shadow');
     var bar = veil ? veil.querySelector('.fx-intro-veil__bar i') : null;
 
     var emit = function (name) {
@@ -73,6 +74,7 @@
             stage.parentNode.removeChild(stage);
         }
 
+        if (shadow && shadow.parentNode) shadow.parentNode.removeChild(shadow);
         if (gsap && sheet) gsap.set(sheet, { clearProps: 'transform,borderRadius,boxShadow' });
         window.scrollTo(0, 0);
         if (ST) {
@@ -116,22 +118,35 @@
     var WORK = (window.FX_WORK || []).filter(function (o) { return o && o.poster; });
     var walls = [];
     var cols = [];
+    var decodes = [];
+    var decoded = {};
+
+    // Tiles are only ~12vw wide, but some posters are 4K: decoding those mid-
+    // animation stalled the pull-back. Use the 480px thumbnails made for the
+    // intro (assets/images/intro-thumbs/<id>.webp), falling back to the poster.
+    var thumbOf = function (o) { return 'assets/images/intro-thumbs/' + o.id + '.webp'; };
 
     function tile(o, withVideo) {
         var t = document.createElement('div');
         t.className = 'fx-film-tile';
         t.style.aspectRatio = o.orient === 'landscape' ? '16 / 10' : '4 / 5';
         var img = document.createElement('img');
-        img.src = o.poster;
+        img.onerror = function () { img.onerror = null; img.src = o.poster; };
+        img.src = thumbOf(o);
         img.alt = '';
         img.decoding = 'async';
+        // decode each picture once, while the white veil still covers the screen
+        if (img.decode && !decoded[o.id]) {
+            decoded[o.id] = true;
+            decodes.push(img.decode().catch(function () {}));
+        }
         t.appendChild(img);
         if (withVideo && o.preview) {
             var v = document.createElement('video');
             v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
             v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
             v.preload = 'auto';
-            v.poster = o.poster;
+            v.poster = thumbOf(o);
             v.src = o.preview;
             t.appendChild(v);
             var p = v.play();
@@ -192,7 +207,11 @@
     var vh = function (n) { return (H * n / 100) + 'px'; };
     // perspective scales with the viewport so the pose reads the same on any screen
     var persp = Math.round(H * 1.55);
-    var planes = film ? [sheet, film] : [sheet];
+    // everything that takes the sheet's pose: the page, the film and the
+    // shadow layer under the page
+    var planes = [sheet];
+    if (film) planes.push(film);
+    if (shadow) planes.push(shadow);
 
     // A — the camera pressed against the page: huge and washed out. Posed now,
     // under the opaque veil, so the big tilted layer is painted before it shows.
@@ -201,11 +220,19 @@
         transformPerspective: persp,
         y: vh(I.a.y), scale: I.a.scale, rotationX: I.a.rx
     });
-    gsap.set(sheet, { borderRadius: 0, boxShadow: '0 50px 120px rgba(0, 0, 0, 0)' });
+    // Performance: the page is one huge layer. Animating its box-shadow or
+    // border-radius repaints the whole page on every frame, so the shadow lives
+    // on its own layer (.fx-intro-shadow, painted once, then only moved and
+    // faded) and the corners are rounded once here, under the white veil, where
+    // the close-up hides them.
+    gsap.set(sheet, { borderRadius: 22 });
+    if (shadow) gsap.set(shadow, { opacity: 0 });
     if (film) {
         gsap.set(walls[0], { x: '-34vw' });
         gsap.set(walls[1], { x: '34vw' });
-        gsap.set(cols, { autoAlpha: 0 });
+        // nearly transparent rather than hidden: hidden strips are only set up
+        // (layers, raster) the moment they appear, which stalled the sweep-in
+        gsap.set(cols, { opacity: 0.01 });
     }
 
     if (bar) gsap.to(bar, { scaleX: 0.9, duration: 2.4, ease: 'power2.out' });
@@ -213,7 +240,7 @@
     /* ---- wait for type and the first frame, but never long ---- */
     var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
     var ready = Promise.race([
-        Promise.all([document.fonts ? document.fonts.ready : null, wait(700)]),
+        Promise.all([document.fonts ? document.fonts.ready : null, wait(700), Promise.all(decodes)]),
         wait(3500)
     ]);
 
@@ -231,11 +258,7 @@
                 y: vh(I.b.y), scale: I.b.scale, rotationX: I.b.rx,
                 duration: 1.6, ease: 'expo.out'
             }, 0.15)
-            .to(sheet, {
-                borderRadius: 22,
-                boxShadow: '0 50px 120px rgba(0, 0, 0, 0.16)',
-                duration: 1.6, ease: 'expo.out'
-            }, 0.15)
+            .to(shadow, { opacity: 1, duration: 1.6, ease: 'expo.out' }, 0.15)
             // C — a slow drift forward while the film runs
             .to(planes, { y: vh(I.c.y), rotationX: I.c.rx, duration: 1.6, ease: 'sine.inOut' }, 1.35)
             // D — the sheet swings flat and the hero fills the screen
@@ -243,11 +266,10 @@
                 y: 0, scale: 1, rotationX: 0,
                 duration: 1.4, ease: 'power3.inOut'
             }, 2.85)
-            .to(sheet, {
-                borderRadius: 0,
-                boxShadow: '0 50px 120px rgba(0, 0, 0, 0)',
-                duration: 1.4, ease: 'power3.inOut'
-            }, 2.85);
+            .to(shadow, { opacity: 0, duration: 1.4, ease: 'power3.inOut' }, 2.85)
+            // square the corners only in the last moment of the landing (each
+            // frame of a radius change repaints the page)
+            .to(sheet, { borderRadius: 0, duration: 0.3, ease: 'power1.out' }, 3.95);
 
         if (film) {
             // the reels: left strips rise, right strips fall
@@ -266,12 +288,12 @@
             tl
                 // B — the strips sweep in from the sides, inner strip first
                 .to(walls, { x: 0, duration: 1.5, ease: 'expo.out' }, 0.25)
-                .to(cols, { autoAlpha: 1, duration: 0.7, ease: 'power1.out', stagger: 0.06 }, 0.3)
+                .to(cols, { opacity: 1, duration: 0.7, ease: 'power1.out', stagger: 0.06 }, 0.3)
                 .to(speed, { v: 1, duration: 2.2, ease: 'power3.out', onUpdate: applySpeed }, 0.25)
                 // D — as the page lands they are carried off and fade
                 .to(walls[0], { x: '-24vw', duration: 1.1, ease: 'power2.in' }, 2.95)
                 .to(walls[1], { x: '24vw', duration: 1.1, ease: 'power2.in' }, 2.95)
-                .to(cols, { autoAlpha: 0, duration: 0.8, ease: 'power1.in' }, 3.2);
+                .to(cols, { opacity: 0, duration: 0.8, ease: 'power1.in' }, 3.2);
         }
     });
 })();

@@ -77,6 +77,8 @@
     <div class="fx-intro-blur" aria-hidden="true"></div>
     <!-- starting animation: curved film strips of edited videos beside the tilted page (built by js/fx-home-intro.js) -->
     <div class="fx-intro-stage" aria-hidden="true"><div class="fx-intro-film"></div></div>
+    <!-- starting animation: the sheet's drop shadow, on its own layer so the page itself is never repainted for it -->
+    <div class="fx-intro-shadow" aria-hidden="true"></div>
 
     <!-- wrapper -->
     <div class="mil-wrapper" id="top">
@@ -2058,24 +2060,10 @@
     <script src="js/plugins/ScrollTrigger.min.js"></script>
     <!-- scroll to js -->
     <script src="js/plugins/ScrollTo.min.js"></script>
-    <!-- Three.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <!-- Liquid Ether effect -->
-    <script type="module">
-        import { initLiquidEther } from './js/effects/LiquidEther.js';
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const container = document.getElementById('liquid-ether');
-            initLiquidEther(container, {
-                colors: ['#FF9800', '#1a1a1a', '#FF5722'],
-                mouseForce: 20,
-                cursorSize: 100,
-                autoDemo: true,
-                autoSpeed: 0.5,
-                autoIntensity: 2.2
-            });
-        });
-    </script>
+    <!-- Liquid Ether background: removed. Its module (js/effects/LiquidEther.js) was never in
+         the project, so the effect never ran, but Three.js (~600KB from a CDN) still had to
+         download before any script below could run, delaying the starting animation.
+         To bring the effect back, add the module and restore three.js + the init script. -->
     <!-- FrameX Originals js -->
     <script src="js/portfolio-data.js"></script>
     <script src="js/fx-home-intro.js"></script>
