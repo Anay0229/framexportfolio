@@ -268,6 +268,80 @@
         cards.forEach(function (c) { c.setAttribute('data-fx-bound', '1'); io.observe(c); });
     }
 
+    /* ----------------------------------------------------------
+       Video testimonials (.fx-voice): the frame is a play / pause
+       button. The film only downloads on first play (data-fx-src,
+       kept away from fx-lazy-video.js, which would autoplay it
+       muted), plays with sound, and only one plays at a time.
+    ---------------------------------------------------------- */
+    function voiceOf(el) { return el && el.closest ? el.closest('.fx-voice') : null; }
+
+    function setVoiceLabel(card, playing) {
+        var btn = card.querySelector('.fx-voice-toggle');
+        if (!btn) return;
+        var label = btn.getAttribute('aria-label') || '';
+        btn.setAttribute('aria-label', playing ? label.replace(/^Play/, 'Pause') : label.replace(/^Pause/, 'Play'));
+    }
+
+    var voiceWatch = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+        // scrolled away from a talking client: pause rather than talk over the page
+        entries.forEach(function (e) {
+            if (!e.isIntersecting && !e.target.paused) e.target.pause();
+        });
+    }, { threshold: 0.15 }) : null;
+
+    document.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('.fx-voice-toggle') : null;
+        if (!btn) return;
+        var card = voiceOf(btn);
+        var video = card && card.querySelector('.fx-voice-video');
+        if (!video) return;
+        e.preventDefault();
+
+        if (!video.paused && !video.ended) { video.pause(); return; }
+
+        var src = video.getAttribute('data-fx-src');
+        if (src) {
+            video.removeAttribute('data-fx-src');
+            video.src = src;
+            if (voiceWatch) voiceWatch.observe(video);
+        }
+        document.querySelectorAll('.fx-voice-video').forEach(function (v) {
+            if (v !== video && !v.paused) v.pause();
+        });
+        video.muted = false;
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+    });
+
+    // media events don't bubble: listen in the capture phase
+    document.addEventListener('play', function (e) {
+        var card = voiceOf(e.target);
+        if (!card) return;
+        card.classList.add('is-playing', 'is-started');
+        setVoiceLabel(card, true);
+    }, true);
+    document.addEventListener('pause', function (e) {
+        var card = voiceOf(e.target);
+        if (!card) return;
+        card.classList.remove('is-playing');
+        setVoiceLabel(card, false);
+    }, true);
+    document.addEventListener('ended', function (e) {
+        var card = voiceOf(e.target);
+        if (!card) return;
+        card.classList.remove('is-playing', 'is-started');
+        e.target.currentTime = 0;
+        setVoiceLabel(card, false);
+    }, true);
+    document.addEventListener('timeupdate', function (e) {
+        var card = voiceOf(e.target);
+        var v = e.target;
+        if (!card || !v.duration) return;
+        var bar = card.querySelector('.fx-voice-bar i');
+        if (bar) bar.style.transform = 'scaleX(' + (v.currentTime / v.duration).toFixed(4) + ')';
+    }, true);
+
     /* Contact page: a package button links to contact.html?package=…
        — pre-select it in the "What can we help with?" field */
     function prefillPackage() {
