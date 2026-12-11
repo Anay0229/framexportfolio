@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrameX Originals — Capture. Create. Craft.</title>
+    <meta name="description" content="FrameX Originals is an independent creative production house in Indore, India, crafting films, photography and digital experiences.">
+    <!-- demo page: keep out of search until it is finalised -->
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#F7F7F5">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon/favicon-16x16.png">
+    <link rel="shortcut icon" href="assets/brand/favicon/favicon.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/fx-cinematic.css">
+
+    <link rel="preload" as="image" href="assets/brand/logo-wordmark.webp">
+</head>
+
+<body class="cx is-loading">
+
+    <!-- ============ INTRO FLASH (white close-up + loading screen) ============ -->
+    <div class="cx-flash" aria-hidden="true">
+        <span class="cx-flash__label">FrameX Originals</span>
+        <span class="cx-flash__bar"><i></i></span>
+    </div>
+
+    <!-- ============ CURSOR ============ -->
+    <div class="cx-cursor" aria-hidden="true"><span class="cx-cursor__label"></span></div>
+
+    <!-- ============ NAV ============ -->
+    <header class="cx-nav">
+        <a class="cx-nav__brand" href="index.html" aria-label="FrameX Originals home">
+            <img src="assets/brand/logo3.png" alt="" width="28" height="28">
+            <span>FrameX Originals</span>
+        </a>
+        <nav class="cx-nav__links" aria-label="Primary">
+            <a href="#work" data-scroll>Work</a>
+            <a href="#services" data-scroll>Services</a>
+            <a href="portfolio-1.html">Portfolio</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <a class="cx-nav__cta" href="contact.html">Start a project</a>
+    </header>
+
+    <main>
+
+        <!-- ============ 01 · HERO / SHOWREEL (pinned) ============ -->
+        <section class="cx-hero" id="top" aria-label="FrameX Originals">
+          <!-- the whole page as one sheet: tilted back in 3D during the intro, flat afterwards -->
+          <div class="cx-sheet">
+            <div class="cx-stage" data-stage="hero">
+
+                <!-- curved gallery walls (strips built by JS) -->
+                <div class="cx-world" aria-hidden="true">
+                    <div class="cx-col-wrap cx-col-wrap--l">
+                        <div class="cx-wall cx-wall--l" data-wall="hero-l"></div>
+                    </div>
+                    <div class="cx-col-wrap cx-col-wrap--r">
+                        <div class="cx-wall cx-wall--r" data-wall="hero-r"></div>
+                    </div>
+                </div>
+
+                <div class="cx-canvas-shadow" aria-hidden="true"></div>
+
+                <div class="cx-canvas">
+                    <!-- the hero composition -->
+                    <div class="cx-canvas__hero">
+                        <div class="cx-canvas__bar">
+                            <span>Production House — Indore, IN</span>
+                            <span>Capture. Create. Craft.</span>
+                        </div>
+
+                        <div class="cx-canvas__center">
+                            <img class="cx-canvas__logo" src="assets/brand/logo-wordmark.webp" alt="FrameX Originals" width="930" height="262">
+                            <h1 class="cx-h1">
+                                <span class="cx-line"><span>We Create Visuals</span></span>
+                                <span class="cx-line"><span>That Move People.</span></span>
+                            </h1>
+                            <p class="cx-lead">
+                                <span class="cx-line"><span>An independent creative production house crafting</span></span>
+                                <span class="cx-line"><span>films, photography and digital experiences.</span></span>
+                            </p>
+                            <div class="cx-ctas">
+                                <a class="cx-btn cx-btn--solid" href="#showreel" data-goto="showreel">
+                                    <i class="cx-dot"></i>Explore Our Work
+                                </a>
+                                <a class="cx-btn cx-btn--line" href="contact.html">Start a Project</a>
+                            </div>
+                        </div>
+
+                        <div class="cx-canvas__bar">
+                            <span>Film · Photo · Post · Brand · Web · AI</span>
+                            <span class="cx-scrollcue">Scroll <i></i></span>
+                        </div>
+                    </div>
+
+                    <!-- the showreel that plays inside the canvas as the camera pushes in -->
+                    <div class="cx-show" id="showreel"></div>
+                </div>
+
+                <div class="cx-hud" aria-hidden="true">
+                    <span class="cx-hud__label">(01) Studio</span>
+                    <span class="cx-hud__track"><i></i></span>
+                    <span class="cx-hud__coords">22.7196° N, 75.8577° E</span>
+                </div>
+            </div>
+            <!-- a glimpse of the page below the hero, only seen while the sheet is tilted -->
+            <div class="cx-sheet__tail" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- ============ 02 · DARK 3D SPACE ============ -->
+        <section class="cx-space" id="work" aria-labelledby="space-title">
+            <div class="cx-space__stage">
+                <div class="cx-space__copy">
+                    <p class="cx-eyebrow">(02) Selected work</p>
+                    <h2 class="cx-space__title" id="space-title">Our work speaks.</h2>
+                    <p class="cx-space__sub">Every frame has a purpose. Every story deserves to be seen.</p>
+                </div>
+                <div class="cx-space__view">
+                    <div class="cx-space__rig">
+                        <div class="cx-space__world"></div>
+                    </div>
+                </div>
+                <div class="cx-space__meter" aria-hidden="true">
+                    <span>Depth</span><span class="cx-space__depth">000</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 03 · SERVICES (dark → light) ============ -->
+        <section class="cx-services" id="services" aria-labelledby="services-title">
+            <div class="cx-services__inner">
+                <div class="cx-services__head">
+                    <p class="cx-eyebrow">(03) What we do</p>
+                    <h2 class="cx-tagline" id="services-title">
+                        <span class="cx-tagline__w" data-x="-8">Capture.</span>
+                        <span class="cx-tagline__w" data-x="10">Create.</span>
+                        <span class="cx-tagline__w" data-x="-5">Craft.</span>
+                    </h2>
+                    <p class="cx-services__intro">One crew from the first frame to the final pixel — on set, in the edit suite and on the screen your audience holds.</p>
+                </div>
+                <ol class="cx-svc"></ol>
+            </div>
+            <div class="cx-peek" aria-hidden="true"><video muted loop playsinline preload="none"></video></div>
+        </section>
+
+        <!-- ============ 04 · FINALE (hero reprise) ============ -->
+        <section class="cx-finale" aria-labelledby="finale-title">
+            <div class="cx-stage cx-stage--finale" data-stage="finale">
+                <div class="cx-world" aria-hidden="true">
+                    <div class="cx-col-wrap cx-col-wrap--l">
+                        <div class="cx-wall cx-wall--l" data-wall="fin-l"></div>
+                    </div>
+                    <div class="cx-col-wrap cx-col-wrap--r">
+                        <div class="cx-wall cx-wall--r" data-wall="fin-r"></div>
+                    </div>
+                </div>
+                <div class="cx-canvas-shadow" aria-hidden="true"></div>
+                <div class="cx-canvas cx-canvas--finale">
+                    <div class="cx-canvas__hero">
+                        <div class="cx-canvas__bar">
+                            <span>(04) Next</span>
+                            <span>Let's talk</span>
+                        </div>
+                        <div class="cx-canvas__center">
+                            <img class="cx-canvas__mark" src="assets/brand/logo3.png" alt="" width="64" height="64">
+                            <h2 class="cx-h1" id="finale-title">
+                                <span class="cx-line"><span>Your Next Frame</span></span>
+                                <span class="cx-line"><span>Starts Here.</span></span>
+                            </h2>
+                            <p class="cx-lead">Tell us what you're making. We'll bring the crew, the craft and the cut.</p>
+                            <div class="cx-ctas">
+                                <a class="cx-btn cx-btn--solid" href="contact.html"><i class="cx-dot"></i>Start a Project</a>
+                                <a class="cx-btn cx-btn--line" href="mailto:framexoriginals@gmail.com">framexoriginals@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="cx-canvas__bar">
+                            <span>Capture. Create. Craft.</span>
+                            <a href="tel:+917415900282">+91 74159 00282</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="cx-foot">
+            <span>© 2026 FrameX Originals</span>
+            <span>Indore, Madhya Pradesh, India</span>
+            <span class="cx-foot__links">
+                <a href="https://www.instagram.com/framexoriginals" target="_blank" rel="noopener">Instagram</a>
+                <a href="mailto:framexoriginals@gmail.com">Email</a>
+                <a href="#top" data-scroll>Back to top ↑</a>
+            </span>
+        </footer>
+    </main>
+
+    <!-- ============ LIGHTBOX ============ -->
+    <div class="cx-lb" role="dialog" aria-modal="true" aria-label="Video player" hidden>
+        <div class="cx-lb__bar">
+            <span class="cx-lb__title"></span>
+            <button class="cx-lb__close" type="button">Close <i>×</i></button>
+        </div>
+        <video class="cx-lb__video" controls playsinline></video>
+    </div>
+
+    <script src="js/plugins/gsap-3.12.5/gsap.min.js"></script>
+    <script src="js/plugins/gsap-3.12.5/ScrollTrigger.min.js"></script>
+    <script src="js/plugins/lenis.min.js"></script>
+    <script src="js/portfolio-data.js"></script>
+    <script src="js/fx-cinematic.js"></script>
+</body>
+
+</html>
